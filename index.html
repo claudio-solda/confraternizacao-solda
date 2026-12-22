@@ -50,6 +50,14 @@ input{width:100%;min-width:0;background:var(--card);color:var(--texto);padding:8
 </div>
 </main>
 <script>
+const operadoresLista = [
+  "Ingrid","Gustavo","Márcio Almeida","Bento","Simonia",
+  "Silvio Fernandes","Silvana","Alex Grimek","Carlos","Matheus","Everton",
+  "Willian","Francisco Lino","João Lima","Andre","Júlio Cesar","Anderson Rodrigo",
+  "Lucas","Gilmar","Rodrigo Ferreira","Claudio Roberto","Alexsandro","Heleno Arthur"
+];
+const dl=document.createElement('datalist');dl.id='operadoresList';
+operadoresLista.forEach(n=>dl.append(new Option('',n)));document.body.append(dl);
 const K='confra-solda', $=id=>document.getElementById(id);
 const vazio=()=>Array.from({length:50},()=>({n:'',s:''}));
 let d={p:vazio(),chave:''};
@@ -68,7 +76,7 @@ function desenhar(){
  $('lista').textContent='';
  d.p.forEach((x,i)=>{
   const li=document.createElement('li');
-  li.innerHTML=`<b>${i+1}</b><input placeholder="Nome" aria-label="Nome ${i+1}"><span class="val">R$ 20</span><button></button>`;
+  li.innerHTML=`<b>${i+1}</b><input list="operadoresList" placeholder="Nome" aria-label="Nome ${i+1}"><span class="val">R$ 20</span><button></button>`;
   const inp=li.querySelector('input'), bt=li.querySelector('button');
   const pintar=()=>{bt.className='st '+x.s;bt.textContent=x.s==='ok'?'OK':x.s==='nao'?'Não OK':'Marcar'};
   inp.value=x.n; inp.oninput=()=>{x.n=inp.value;salvar()};
